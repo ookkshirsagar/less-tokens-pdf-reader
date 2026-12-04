@@ -21,3 +21,6 @@ __pycache__/
 venv/
 evals/results/
 .DS_Store
+
+# local render scratch
+.preview/

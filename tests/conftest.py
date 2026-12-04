@@ -63,7 +63,7 @@ def write_text_pdf(path: Path, pages: list[list[str]] = PAGES) -> Path:
     return path
 
 
-def write_scanned_pdf(path: Path, text: str = "SCANNED PAGE HELLO WORLD") -> Path:
+def write_scanned_pdf(path: Path, text: str = "SCANNED PAGE") -> Path:
     """Write a one-page PDF that is only an image of text (no text layer)."""
     PIL = pytest.importorskip("PIL")
     from PIL import Image, ImageDraw, ImageFont

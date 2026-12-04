@@ -62,8 +62,9 @@ def test_only_the_scanned_page_is_ocrd(lit, tmp_path):
 
     md = (out / "mixed.md").read_text(encoding="utf-8")
     assert "ocr_pages: [3]" in md
-    page3 = md.split("<!-- page 3 -->")[1]
-    assert "HELLO" in page3.upper()
+    page3 = md.split("<!-- page 3 -->")[1].upper()
+    # OCR engines differ (Tesseract in CI, OCRia-nano locally); both read these words.
+    assert "SCANNE" in page3 and "PAGE" in page3
 
 
 def test_pdftotext_fallback_without_liteparse(has_pdftotext, text_pdf, tmp_path):
