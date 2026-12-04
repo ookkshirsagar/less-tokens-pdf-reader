@@ -1,0 +1,15 @@
+# Never commit documents: PDFs and converted output are other people's copyrighted work.
+*.pdf
+*.PDF
+converted/
+output/
+out/
+*.md
+!README.md
+!skills/**/SKILL.md
+
+__pycache__/
+*.pyc
+.venv/
+venv/
+.DS_Store

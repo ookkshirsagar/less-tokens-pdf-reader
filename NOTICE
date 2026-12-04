@@ -1,0 +1,11 @@
+less-tokens-pdf-reader
+Copyright (c) 2026 ookkshirsagar. Licensed under the MIT License.
+
+This project calls the following third-party software as separately installed
+programs. None of their code is included in this repository.
+
+- LiteParse (https://github.com/run-llama/liteparse)
+  Copyright LlamaIndex. Licensed under the Apache License, Version 2.0.
+  Its optional OCR model (OCRia-nano) is downloaded by LiteParse under its own terms.
+- Poppler pdftotext (https://poppler.freedesktop.org), optional fallback, GPL-2.0-or-later.
+- Tesseract OCR (https://github.com/tesseract-ocr/tesseract), optional, Apache-2.0.

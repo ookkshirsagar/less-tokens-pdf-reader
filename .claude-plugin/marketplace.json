@@ -1,0 +1,17 @@
+{
+  "name": "less-tokens-pdf-reader",
+  "owner": {
+    "name": "ookkshirsagar",
+    "url": "https://github.com/ookkshirsagar"
+  },
+  "metadata": {
+    "description": "PDF to Markdown for Claude with ~56% fewer tokens: the less-tokens-pdf-reader skill."
+  },
+  "plugins": [
+    {
+      "name": "less-tokens-pdf-reader",
+      "source": "./",
+      "description": "Convert PDFs to clean, compact Markdown so Claude reads them with ~56% fewer tokens. OCR only on scanned pages."
+    }
+  ]
+}
