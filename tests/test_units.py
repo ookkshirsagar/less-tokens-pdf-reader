@@ -76,16 +76,16 @@ def test_collect_keeps_subfolders_so_same_names_do_not_collide(tmp_path):
     (tmp_path / "TOP.PDF").write_bytes(b"%PDF-1.4")
     (tmp_path / "notes.txt").write_text("x")
 
-    rels = sorted(str(rel) for _, rel in convert.collect([str(tmp_path)], recursive=True))
+    rels = sorted(rel.as_posix() for _, rel in convert.collect([str(tmp_path)], recursive=True))
     assert rels == ["TOP.md", "a/paper.md", "b/paper.md"]
-    assert [str(r) for _, r in convert.collect([str(tmp_path)], recursive=False)] == ["TOP.md"]
+    assert [r.as_posix() for _, r in convert.collect([str(tmp_path)], recursive=False)] == ["TOP.md"]
 
 
 def test_collect_renames_same_named_file_arguments(tmp_path):
     for sub in ("a", "b"):
         (tmp_path / sub).mkdir()
         (tmp_path / sub / "paper.pdf").write_bytes(b"%PDF-1.4")
-    rels = [str(r) for _, r in convert.collect([str(tmp_path / "a/paper.pdf"), str(tmp_path / "b/paper.pdf")], False)]
+    rels = [r.as_posix() for _, r in convert.collect([str(tmp_path / "a/paper.pdf"), str(tmp_path / "b/paper.pdf")], False)]
     assert rels == ["paper.md", "paper-2.md"]
 
 

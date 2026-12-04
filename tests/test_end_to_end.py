@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import os
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -68,7 +69,8 @@ def test_only_the_scanned_page_is_ocrd(lit, tmp_path):
 
 
 def test_pdftotext_fallback_without_liteparse(has_pdftotext, text_pdf, tmp_path):
-    env = {**os.environ, "PATH": "/usr/bin:/bin", "LIT_BIN": ""}
+    # PATH holds only pdftotext's own folder, so LiteParse cannot be found
+    env = {**os.environ, "PATH": os.path.dirname(shutil.which("pdftotext")), "LIT_BIN": ""}
     r = run_cli(str(text_pdf), "-o", str(tmp_path / "out"), "--json", env=env)
     assert r.returncode == 0, r.stderr
     assert json.loads(r.stdout)[0]["engine"] == "pdftotext"
