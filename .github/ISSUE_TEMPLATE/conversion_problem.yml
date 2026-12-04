@@ -1,0 +1,42 @@
+name: Conversion problem
+description: A PDF converted badly (missing text, garbled output, wrong order, failed OCR).
+labels: [conversion]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Please don't attach copyrighted PDFs** (most papers and reports are). Describe the
+        document instead, or attach a PDF you created that shows the same problem.
+  - type: textarea
+    id: what
+    attributes:
+      label: What went wrong
+      description: What did you expect, and what did you get? Paste the relevant Markdown output.
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind of PDF
+      multiple: true
+      options:
+        - Born-digital (has selectable text)
+        - Scanned
+        - Two or more columns
+        - Tables
+        - Equations
+        - Non-English text
+        - Other
+  - type: textarea
+    id: command
+    attributes:
+      label: Command and report line
+      description: The command you ran and its output line for this file (pages, OCR, words, engine).
+      render: text
+  - type: input
+    id: env
+    attributes:
+      label: Environment
+      description: OS, Python version, `pip show liteparse` version
+    validations:
+      required: true

@@ -3,8 +3,10 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/ookkshirsagar/less-tokens-pdf-reader/actions/workflows/tests.yml"><img alt="Tests" src="https://img.shields.io/github/actions/workflow/status/ookkshirsagar/less-tokens-pdf-reader/tests.yml?branch=main&style=flat-square&label=tests"></a>
+  <a href="https://github.com/ookkshirsagar/less-tokens-pdf-reader/releases"><img alt="Release" src="https://img.shields.io/github/v/release/ookkshirsagar/less-tokens-pdf-reader?style=flat-square&color=2563eb"></a>
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-2563eb?style=flat-square"></a>
-  <img alt="Python 3.9+" src="https://img.shields.io/badge/python-3.9%2B-2563eb?style=flat-square&logo=python&logoColor=white">
+  <img alt="Python 3.10+" src="https://img.shields.io/badge/python-3.10%2B-2563eb?style=flat-square&logo=python&logoColor=white">
   <img alt="Claude Code plugin" src="https://img.shields.io/badge/Claude_Code-plugin-d97757?style=flat-square">
   <img alt="Runs locally" src="https://img.shields.io/badge/runs-100%25_local-16a34a?style=flat-square">
   <img alt="No API key" src="https://img.shields.io/badge/API_key-not_needed-16a34a?style=flat-square">
@@ -42,7 +44,7 @@ window and spend about half as much on input tokens.
   </tr>
   <tr>
     <td valign="top">
-      ~2,690 tokens per page<br>
+      ~2,670 tokens per page<br>
       Page images in context<br>
       Scanned pages need manual OCR<br>
       Each PDF converted on every read
@@ -58,28 +60,42 @@ window and spend about half as much on input tokens.
 
 ## Benchmarks
 
-Measured on 7 robotics research papers (71 pages) on one machine.
+Measured on **95 robotics research papers (1,270 pages)**: journal and conference papers
+from IEEE, Elsevier, Frontiers, arXiv and others, with two-column layouts, tables,
+equations, figures and some scanned pages.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/tokens-dark.svg">
-  <img alt="Tokens per page: raw PDF about 2,690 (1,157 text plus 1,533 page image) versus about 1,180 as Markdown, 56% fewer" src="assets/tokens-light.svg" width="100%">
-</picture>
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/speed-dark.svg">
-  <img alt="Conversion time for 7 papers: 12.9 seconds with OCR on every flagged page versus 4.3 seconds" src="assets/speed-light.svg" width="100%">
+  <img alt="Tokens per page: raw PDF about 2,669 (1,136 text plus 1,533 page image) versus about 1,179 as Markdown, 56% fewer" src="assets/tokens-light.svg" width="100%">
 </picture>
 
 | | Raw PDF read by Claude | less-tokens-pdf-reader |
 |---|---:|---:|
-| Tokens, all 7 papers | ~191,000 | **~83,800** |
-| Tokens per page | ~2,690 | **~1,180** |
-| Conversion time, all 7 | n/a | **4.3 s** (12.9 s with OCR on every flagged page) |
-| Re-run on unchanged files | n/a | **0.03 s** (skipped) |
+| Tokens, all 95 papers | ~3,390,000 | **~1,498,000** |
+| Tokens per page | ~2,669 | **~1,179** |
+| Saved, all papers together | | **55.8%** |
+| Saved per paper | | median **54%**, range 41% to 74% |
+
+The saving is mostly the page image that Claude receives with every PDF page. Text-dense
+pages save a little less and figure-heavy pages save more, because Markdown keeps only the
+text. Figures are not included in the output; see the [FAQ](#faq).
 
 <sub>Token counts are estimates: text at ~4 characters per token; page images by Anthropic's published
-formula (width × height / 750, after resizing to a 1568 px long edge and ~1.15 MP). Run
-<code>benchmark.py</code> to measure your own PDFs.</sub>
+formula (width × height / 750, after resizing to a 1568 px long edge and ~1.15 MP). For exact
+counts on your own PDFs, run <code>benchmark.py --exact</code>, which uses Anthropic's
+token-counting API.</sub>
+
+### Conversion speed
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/speed-dark.svg">
+  <img alt="Conversion time for 96 PDF files: full OCR 175.1 s vs 151.5 s one at a time, and 73.6 s vs 54.0 s four at a time" src="assets/speed-light.svg" width="100%">
+</picture>
+
+Only 27 of 1,294 pages needed OCR (scans and image-only pages), so skipping OCR on everything else
+saves 13 to 27% of the time compared with LiteParse's default settings, and it also keeps
+OCR'd axis labels and other figure noise out of the text. A second run over unchanged files
+takes **0.04 s**, because finished files are skipped. Timed on a 32-core Linux desktop.
 
 ## Quick start
 
@@ -102,6 +118,34 @@ pip install liteparse
 ```bash
 git clone https://github.com/ookkshirsagar/less-tokens-pdf-reader
 cp -r less-tokens-pdf-reader/skills/less-tokens-pdf-reader ~/.claude/skills/
+```
+
+</details>
+
+<details>
+<summary><b>Using Codex, Gemini CLI, Cursor, GitHub Copilot or another agent?</b></summary>
+
+The skill follows the open [Agent Skills](https://agentskills.io) format, so it works in any
+agent that reads `SKILL.md` files. The quickest way is the [`skills`](https://skills.sh) installer,
+which detects your agents and asks where to install (Node.js 22.20+):
+
+```bash
+npx skills add ookkshirsagar/less-tokens-pdf-reader
+```
+
+Or copy the folder by hand to your agent's skills directory (all users: global path):
+
+| Agent | Global skills folder | Per-project folder |
+|---|---|---|
+| Claude Code | `~/.claude/skills/` | `.claude/skills/` |
+| OpenAI Codex | `~/.agents/skills/` | `.agents/skills/` |
+| Gemini CLI | `~/.gemini/skills/` | `.agents/skills/` |
+| Cursor | `~/.cursor/skills/` | `.agents/skills/` |
+| GitHub Copilot | `~/.copilot/skills/` | `.agents/skills/` |
+
+```bash
+git clone https://github.com/ookkshirsagar/less-tokens-pdf-reader
+cp -r less-tokens-pdf-reader/skills/less-tokens-pdf-reader ~/.agents/skills/   # e.g. Codex
 ```
 
 </details>
@@ -246,15 +290,35 @@ No. Everything runs locally, and no API key or account is needed.
 less-tokens-pdf-reader/
 ├── .claude-plugin/          plugin + marketplace manifests
 ├── skills/less-tokens-pdf-reader/
-│   ├── SKILL.md             instructions Claude follows
+│   ├── SKILL.md             instructions the agent follows
 │   └── scripts/
 │       ├── convert.py       the converter (standard library only)
-│       └── benchmark.py     token savings estimate
+│       └── benchmark.py     token savings, estimated or exact
+├── tests/                   pytest suite, generates its own PDFs
+├── evals/                   skill trigger evals (claude plugin eval format)
 ├── assets/                  README images
-├── requirements.txt
+├── CHANGELOG.md
+├── CONTRIBUTING.md
+├── CITATION.cff
+├── llms.txt                 summary for AI crawlers
 ├── LICENSE                  MIT
 └── NOTICE                   third-party credits
 ```
+
+## Development
+
+```bash
+pip install -r requirements-dev.txt
+python -m pytest                      # unit and end-to-end tests
+python3 evals/run_local.py            # does the skill trigger? (runs Claude Code, uses tokens)
+```
+
+Tests run on Linux, macOS and Windows for every push. See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Citing
+
+If you use this tool in research, GitHub's **Cite this repository** button (from
+[CITATION.cff](CITATION.cff)) gives APA and BibTeX entries.
 
 ## Credits
 

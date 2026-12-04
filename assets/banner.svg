@@ -11,7 +11,7 @@
 <text x="64" y="92" font-size="15" font-weight="600" letter-spacing="2.5" fill="#6fb1ff">CLAUDE SKILL · CLI · OPEN SOURCE</text>
 <text x="62" y="150" font-size="54" font-weight="700" fill="#ffffff">less-tokens-pdf-reader</text>
 <text x="64" y="192" font-size="22" fill="#c9d4e5">PDF to clean Markdown for Claude and other LLMs. Half the tokens.</text>
-<rect x="64" y="226" width="166" height="36" rx="18" fill="#ffffff" fill-opacity="0.08" stroke="#ffffff" stroke-opacity="0.18"/><text x="147" y="249" font-size="15" fill="#e6edf7" text-anchor="middle">56% fewer tokens</text><rect x="242.4" y="226" width="108" height="36" rx="18" fill="#ffffff" fill-opacity="0.08" stroke="#ffffff" stroke-opacity="0.18"/><text x="296" y="249" font-size="15" fill="#e6edf7" text-anchor="middle">3× faster</text><rect x="362.0" y="226" width="250" height="36" rx="18" fill="#ffffff" fill-opacity="0.08" stroke="#ffffff" stroke-opacity="0.18"/><text x="487" y="249" font-size="15" fill="#e6edf7" text-anchor="middle">OCR only for scanned pages</text><rect x="624.4" y="226" width="183" height="36" rx="18" fill="#ffffff" fill-opacity="0.08" stroke="#ffffff" stroke-opacity="0.18"/><text x="716" y="249" font-size="15" fill="#e6edf7" text-anchor="middle">Claude Code plugin</text>
+<rect x="64" y="226" width="166" height="36" rx="18" fill="#ffffff" fill-opacity="0.08" stroke="#ffffff" stroke-opacity="0.18"/><text x="147" y="249" font-size="15" fill="#e6edf7" text-anchor="middle">56% fewer tokens</text><rect x="242.4" y="226" width="192" height="36" rx="18" fill="#ffffff" fill-opacity="0.08" stroke="#ffffff" stroke-opacity="0.18"/><text x="338" y="249" font-size="15" fill="#e6edf7" text-anchor="middle">Tested on 95 papers</text><rect x="446.0" y="226" width="250" height="36" rx="18" fill="#ffffff" fill-opacity="0.08" stroke="#ffffff" stroke-opacity="0.18"/><text x="571" y="249" font-size="15" fill="#e6edf7" text-anchor="middle">OCR only for scanned pages</text><rect x="708.4" y="226" width="183" height="36" rx="18" fill="#ffffff" fill-opacity="0.08" stroke="#ffffff" stroke-opacity="0.18"/><text x="800" y="249" font-size="15" fill="#e6edf7" text-anchor="middle">Claude Code plugin</text>
 
   <g transform="translate(930,96)">
     <path d="M0,0 H68 L90,22 V116 Q90,120 86,120 H4 Q0,120 0,116 Z" fill="#ffffff" fill-opacity="0.06" stroke="#8aa4c8" stroke-opacity="0.55" stroke-width="1.5"/>
@@ -21,7 +21,7 @@
     <rect x="14" y="58" width="44" height="5" rx="2.5" fill="#8aa4c8" fill-opacity="0.45"/>
     <rect x="14" y="80" width="62" height="26" rx="6" fill="#e76624"/>
     <text x="45" y="98" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">PDF</text>
-    <text x="45" y="146" font-size="14" fill="#c9d4e5" text-anchor="middle">~2,690 tok/page</text>
+    <text x="45" y="146" font-size="14" fill="#c9d4e5" text-anchor="middle">~2,670 tok/page</text>
   </g>
 <g transform="translate(1040,154)">
   <line x1="0" y1="0" x2="54" y2="0" stroke="#6fb1ff" stroke-width="3" stroke-linecap="round"/>

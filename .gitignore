@@ -1,15 +1,23 @@
-# Never commit documents: PDFs and converted output are other people's copyrighted work.
+# Never commit documents: PDFs and converted output are usually other people's copyrighted work.
 *.pdf
 *.PDF
 converted/
 output/
 out/
+
+# Converted Markdown is ignored everywhere; project docs are listed explicitly.
 *.md
-!README.md
-!skills/**/SKILL.md
+!/README.md
+!/CHANGELOG.md
+!/CONTRIBUTING.md
+!/.github/**/*.md
+!/skills/**/SKILL.md
+!/evals/**/*.md
 
 __pycache__/
 *.pyc
+.pytest_cache/
 .venv/
 venv/
+evals/results/
 .DS_Store

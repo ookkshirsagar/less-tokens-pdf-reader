@@ -1,19 +1,30 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="860" height="220" viewBox="0 0 860 220" role="img" aria-label="Conversion time for 7 papers: 12.9 s with OCR on every flagged page versus 4.3 s" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
-<title>Conversion time for 7 papers: 12.9 s with OCR on every flagged page versus 4.3 s</title>
-<rect x="0.5" y="0.5" width="859" height="219" rx="12" fill="#0d1117" stroke="#30363d"/>
-<text x="28" y="44" font-size="20" font-weight="600" fill="#efefef">Conversion time, 7 papers</text>
-<text x="28" y="68" font-size="14" fill="#9c9c9c">Seconds, lower is better. Same PDFs, same machine.</text>
-<line x1="250.0" y1="86" x2="250.0" y2="186" stroke="#262c35" stroke-width="1"/>
-<text x="250.0" y="206" font-size="12" fill="#9c9c9c" text-anchor="middle">0 s</text>
-<line x1="428.6" y1="86" x2="428.6" y2="186" stroke="#262c35" stroke-width="1"/>
-<text x="428.6" y="206" font-size="12" fill="#9c9c9c" text-anchor="middle">5 s</text>
-<line x1="607.1" y1="86" x2="607.1" y2="186" stroke="#262c35" stroke-width="1"/>
-<text x="607.1" y="206" font-size="12" fill="#9c9c9c" text-anchor="middle">10 s</text>
-<text x="236" y="118" font-size="15" fill="#efefef" text-anchor="end">OCR on every flagged page</text>
-<path d="M250.0,96 H706.7 Q710.7,96 710.7,100 V124 Q710.7,128 706.7,128 H250.0 Z" fill="#6e7681"/>
-<text x="720.7" y="118" font-size="15" font-weight="600" fill="#efefef">12.9 s</text>
-<text x="236" y="166" font-size="15" fill="#efefef" text-anchor="end" font-weight="600">less-tokens-pdf-reader</text>
-<path d="M250.0,144 H399.6 Q403.6,144 403.6,148 V172 Q403.6,176 399.6,176 H250.0 Z" fill="#338ced"/>
-<text x="413.6" y="166" font-size="15" font-weight="600" fill="#efefef">4.3 s</text>
-<text x="459.6" y="166" font-size="15" fill="#9c9c9c">3× faster</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="330" viewBox="0 0 860 330" role="img" aria-label="Conversion time for 96 PDF files: full OCR 175.1 s vs 151.5 s one at a time, 73.6 s vs 54.0 s four at a time" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title>Conversion time for 96 PDF files: full OCR 175.1 s vs 151.5 s one at a time, 73.6 s vs 54.0 s four at a time</title>
+<rect x="0.5" y="0.5" width="859" height="329" rx="12" fill="#0d1117" stroke="#30363d"/>
+<text x="28" y="44" font-size="20" font-weight="600" fill="#efefef">Conversion time, 96 PDF files (1,294 pages)</text>
+<text x="28" y="68" font-size="14" fill="#9c9c9c">Seconds, lower is better. Same files, same machine. Full OCR = LiteParse default settings.</text>
+<line x1="250.0" y1="86" x2="250.0" y2="296" stroke="#262c35" stroke-width="1"/>
+<text x="250.0" y="316" font-size="12" fill="#9c9c9c" text-anchor="middle">0 s</text>
+<line x1="370.0" y1="86" x2="370.0" y2="296" stroke="#262c35" stroke-width="1"/>
+<text x="370.0" y="316" font-size="12" fill="#9c9c9c" text-anchor="middle">50 s</text>
+<line x1="490.0" y1="86" x2="490.0" y2="296" stroke="#262c35" stroke-width="1"/>
+<text x="490.0" y="316" font-size="12" fill="#9c9c9c" text-anchor="middle">100 s</text>
+<line x1="610.0" y1="86" x2="610.0" y2="296" stroke="#262c35" stroke-width="1"/>
+<text x="610.0" y="316" font-size="12" fill="#9c9c9c" text-anchor="middle">150 s</text>
+<line x1="730.0" y1="86" x2="730.0" y2="296" stroke="#262c35" stroke-width="1"/>
+<text x="730.0" y="316" font-size="12" fill="#9c9c9c" text-anchor="middle">200 s</text>
+<text x="236" y="117" font-size="15" fill="#efefef" text-anchor="end">Full OCR, 1 at a time</text>
+<path d="M250.0,96 H666.2 Q670.2,96 670.2,100 V122 Q670.2,126 666.2,126 H250.0 Z" fill="#6e7681"/>
+<text x="680.2" y="117" font-size="15" font-weight="600" fill="#efefef">175.1 s</text>
+<text x="236" y="165" font-size="15" fill="#efefef" text-anchor="end" font-weight="600">Ours, 1 at a time</text>
+<path d="M250.0,144 H609.6 Q613.6,144 613.6,148 V170 Q613.6,174 609.6,174 H250.0 Z" fill="#338ced"/>
+<text x="623.6" y="165" font-size="15" font-weight="600" fill="#efefef">151.5 s</text>
+<text x="683.6" y="165" font-size="15" fill="#9c9c9c">13% less time</text>
+<text x="236" y="225" font-size="15" fill="#efefef" text-anchor="end">Full OCR, 4 at a time</text>
+<path d="M250.0,204 H422.6 Q426.6,204 426.6,208 V230 Q426.6,234 422.6,234 H250.0 Z" fill="#6e7681"/>
+<text x="436.6" y="225" font-size="15" font-weight="600" fill="#efefef">73.6 s</text>
+<text x="236" y="273" font-size="15" fill="#efefef" text-anchor="end" font-weight="600">Ours, 4 at a time</text>
+<path d="M250.0,252 H375.6 Q379.6,252 379.6,256 V278 Q379.6,282 375.6,282 H250.0 Z" fill="#338ced"/>
+<text x="389.6" y="273" font-size="15" font-weight="600" fill="#efefef">54.0 s</text>
+<text x="449.6" y="273" font-size="15" fill="#9c9c9c">27% less time</text>
 </svg>

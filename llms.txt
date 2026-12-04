@@ -1,0 +1,30 @@
+# less-tokens-pdf-reader
+
+> A Claude Code skill and command-line tool that converts PDFs to clean, compact Markdown so Claude and other LLMs read them with about half the tokens. On 95 research papers (1,270 pages) it used 55.8% fewer tokens than sending the raw PDF to Claude (median 54% per paper). OCR runs only on scanned pages. MIT licensed, runs locally, no API key needed.
+
+When Claude reads a PDF directly, each page is sent as extracted text plus a page image (about 1,500 tokens for the image alone). This tool converts the PDF first and keeps only the text, headings, tables and page numbers, at about 1,180 tokens per page instead of about 2,670.
+
+Key facts:
+- Install in Claude Code: `/plugin marketplace add ookkshirsagar/less-tokens-pdf-reader`, then `/plugin install less-tokens-pdf-reader@less-tokens-pdf-reader`. Requires `pip install liteparse` (Python 3.10+).
+- Install in Codex, Gemini CLI, Cursor, GitHub Copilot and other Agent Skills tools: `npx skills add ookkshirsagar/less-tokens-pdf-reader`.
+- Command line: `python3 skills/less-tokens-pdf-reader/scripts/convert.py PDF_FOLDER -o OUTPUT_FOLDER`.
+- Each page is triaged; pages with a text layer are converted directly and only scans or garbled pages are OCR'd.
+- Output: one Markdown file per PDF with a YAML header (title, pages, DOI, arXiv ID) and `<!-- page N -->` markers for citing pages.
+- What is lost: images, figures and exact layout. For a question about a figure, read that page of the original PDF.
+- Built on LiteParse (Apache-2.0) by LlamaIndex; falls back to Poppler pdftotext.
+
+## Docs
+
+- [README](https://github.com/ookkshirsagar/less-tokens-pdf-reader/blob/main/README.md): overview, benchmarks, install, command-line options, FAQ
+- [SKILL.md](https://github.com/ookkshirsagar/less-tokens-pdf-reader/blob/main/skills/less-tokens-pdf-reader/SKILL.md): the instructions an agent follows when the skill is used
+- [CHANGELOG](https://github.com/ookkshirsagar/less-tokens-pdf-reader/blob/main/CHANGELOG.md): release history
+
+## Code
+
+- [convert.py](https://github.com/ookkshirsagar/less-tokens-pdf-reader/blob/main/skills/less-tokens-pdf-reader/scripts/convert.py): the converter
+- [benchmark.py](https://github.com/ookkshirsagar/less-tokens-pdf-reader/blob/main/skills/less-tokens-pdf-reader/scripts/benchmark.py): token savings, estimated or exact via Anthropic's token-counting API
+
+## Optional
+
+- [CONTRIBUTING](https://github.com/ookkshirsagar/less-tokens-pdf-reader/blob/main/CONTRIBUTING.md): development setup and guidelines
+- [CITATION.cff](https://github.com/ookkshirsagar/less-tokens-pdf-reader/blob/main/CITATION.cff): how to cite

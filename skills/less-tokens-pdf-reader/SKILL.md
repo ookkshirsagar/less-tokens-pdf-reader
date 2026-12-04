@@ -7,8 +7,8 @@ description: Convert PDFs to clean, compact Markdown before reading them, using 
 
 Read PDFs as Markdown instead of as raw PDFs. A raw PDF costs text tokens **plus a page
 image per page** (about 1,500 tokens per page for the image alone); the converted Markdown
-keeps the text, headings and tables and drops the page images. On research papers this
-measured about 56% fewer tokens.
+keeps the text, headings and tables and drops the page images, so it costs about half as
+many tokens. Works in Claude Code and any agent that reads SKILL.md files.
 
 ## When to convert instead of reading the PDF directly
 
@@ -28,7 +28,8 @@ measured about 56% fewer tokens.
    the script falls back to `pdftotext` (plain text, no OCR).
 
 2. Convert. `scripts/` is in this skill's folder. Pass files and/or folders; write the
-   output to a folder the user chooses, or next to the PDFs in `converted/`:
+   output to a folder the user chooses, or next to the PDFs in `converted/`. Subfolders
+   are kept in the output, so same-named files never overwrite each other:
    ```bash
    python3 scripts/convert.py PATH/TO/PDFS -o PATH/TO/OUTPUT
    ```
@@ -54,5 +55,7 @@ measured about 56% fewer tokens.
 
 ## Token savings
 
-`scripts/benchmark.py PDF_DIR MD_DIR` prints an estimated before/after token table.
-Papers are labeled `Paper 1..N` unless `--names` is passed.
+`scripts/benchmark.py PDF_DIR MD_DIR` prints an estimated before/after token table
+(`--summary` for totals only). Papers are labeled `Paper 1..N` unless `--names` is passed.
+With `--exact` it uses Anthropic's free token-counting API instead of estimates; this needs
+`pip install anthropic` and an API key, so only use it when the user asks for exact numbers.

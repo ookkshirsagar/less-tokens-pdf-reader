@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using these metadata."
+type: software
+title: "less-tokens-pdf-reader: PDF to Markdown for Claude and other LLMs with fewer tokens"
+abstract: >-
+  A Claude Code skill and command-line tool that converts PDFs to compact Markdown
+  so language models read them with about half the tokens. Pages with a text layer
+  are converted directly and only scanned pages are OCR'd.
+authors:
+  - alias: ookkshirsagar
+repository-code: "https://github.com/ookkshirsagar/less-tokens-pdf-reader"
+url: "https://github.com/ookkshirsagar/less-tokens-pdf-reader"
+license: MIT
+version: 0.1.0
+date-released: "2026-12-04"
+keywords:
+  - pdf
+  - markdown
+  - pdf-to-markdown
+  - claude
+  - claude-code
+  - agent-skills
+  - llm
+  - tokens
+  - ocr

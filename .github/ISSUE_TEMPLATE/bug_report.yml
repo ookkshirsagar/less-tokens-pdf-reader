@@ -1,0 +1,29 @@
+name: Bug report
+description: The skill or a script crashed or did something wrong (not a conversion-quality issue).
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: Steps to reproduce, the error message, and what you expected.
+    validations:
+      required: true
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where
+      options:
+        - Claude Code plugin / skill
+        - Another agent (Codex, Gemini CLI, Cursor, Copilot, ...)
+        - convert.py from the command line
+        - benchmark.py
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: Environment
+      description: OS, Python version, agent and version, `pip show liteparse` version
+    validations:
+      required: true

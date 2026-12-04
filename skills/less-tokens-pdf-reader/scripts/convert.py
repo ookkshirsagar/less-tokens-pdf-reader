@@ -47,7 +47,7 @@ def find_lit(explicit: str | None) -> str | None:
 
 
 def run(cmd: list[str], check: bool = True, timeout: int = 900) -> str:
-    r = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout)
+    r = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=timeout)
     if check and r.returncode != 0:
         raise RuntimeError(f"{Path(cmd[0]).name} {cmd[1]} failed: {r.stderr.strip()[-400:]}")
     return r.stdout
@@ -205,18 +205,34 @@ def convert_one(pdf: Path, out: Path, args, lit: str | None) -> dict:
 
 # ---------------------------------------------------------------- CLI
 
-def collect(inputs: list[str], recursive: bool) -> list[Path]:
-    pdfs: list[Path] = []
+def collect(inputs: list[str], recursive: bool) -> list[tuple[Path, Path]]:
+    """Return (pdf, output path relative to the output folder).
+
+    PDFs found inside a folder keep their subfolder path, so two papers with the
+    same file name in different subfolders never overwrite each other.
+    """
+    found: dict[Path, Path] = {}
     for item in inputs:
         p = Path(item).expanduser()
         if p.is_dir():
-            pdfs += sorted(p.rglob("*.pdf") if recursive else p.glob("*.pdf"))
-            pdfs += sorted(p.rglob("*.PDF") if recursive else p.glob("*.PDF"))
+            pattern = "**/*" if recursive else "*"
+            for f in sorted(p.glob(pattern)):
+                if f.is_file() and f.suffix.lower() == ".pdf":
+                    found.setdefault(f.resolve(), f.relative_to(p).with_suffix(".md"))
         elif p.is_file():
-            pdfs.append(p)
+            found.setdefault(p.resolve(), Path(p.stem + ".md"))
         else:
             print(f"skip (not found): {item}", file=sys.stderr)
-    return list(dict.fromkeys(x.resolve() for x in pdfs))
+    used: set[Path] = set()
+    jobs = []
+    for pdf, rel in found.items():
+        base, n = rel, 2
+        while rel in used:  # same name from two separate file arguments
+            rel = base.with_name(f"{base.stem}-{n}.md")
+            n += 1
+        used.add(rel)
+        jobs.append((pdf, rel))
+    return jobs
 
 
 def main() -> int:
@@ -243,22 +259,23 @@ def main() -> int:
 
     out_dir = Path(args.out).expanduser()
     jobs, report = [], []
-    for pdf in collect(args.inputs, args.recursive):
-        out = out_dir / (pdf.stem + ".md")
+    for pdf, rel in collect(args.inputs, args.recursive):
+        out = out_dir / rel
         if not args.force and out.exists() and out.stat().st_mtime >= pdf.stat().st_mtime:
-            report.append({"file": pdf.name, "skipped": "up to date"})
+            report.append({"file": str(rel.with_suffix(".pdf")), "skipped": "up to date"})
             continue
-        jobs.append((pdf, out))
+        jobs.append((pdf, out, rel))
 
     failed = 0
     with cf.ThreadPoolExecutor(max_workers=max(1, args.workers)) as pool:
-        futs = {pool.submit(convert_one, pdf, out, args, lit): pdf for pdf, out in jobs}
+        futs = {pool.submit(convert_one, pdf, out, args, lit): rel for pdf, out, rel in jobs}
         for fut in cf.as_completed(futs):
+            name = str(futs[fut].with_suffix(".pdf"))
             try:
-                report.append(fut.result())
+                report.append({**fut.result(), "file": name})
             except Exception as e:  # report and keep going
                 failed += 1
-                report.append({"file": futs[fut].name, "error": str(e)})
+                report.append({"file": name, "error": str(e)})
 
     if args.json:
         print(json.dumps(report, indent=2))
