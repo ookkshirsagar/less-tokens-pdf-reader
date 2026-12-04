@@ -12,6 +12,7 @@ out/
 !/CONTRIBUTING.md
 !/.github/**/*.md
 !/skills/**/SKILL.md
+!/claude-directory/skills/**/SKILL.md
 !/evals/**/*.md
 
 __pycache__/
