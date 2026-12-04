@@ -1,0 +1,10 @@
+{
+  "name": "less-tokens-pdf-reader",
+  "version": "0.1.0",
+  "description": "Read PDFs as compact Markdown instead of raw PDFs, using about half the tokens. OCR runs only on scanned pages. Uses the free LiteParse command-line tool.",
+  "author": { "name": "ookkshirsagar", "url": "https://github.com/ookkshirsagar" },
+  "homepage": "https://github.com/ookkshirsagar/less-tokens-pdf-reader",
+  "repository": "https://github.com/ookkshirsagar/less-tokens-pdf-reader",
+  "license": "MIT",
+  "keywords": ["pdf", "pdf-to-markdown", "tokens", "ocr", "research-papers", "markdown", "documents"]
+}

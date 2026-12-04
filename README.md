@@ -289,6 +289,7 @@ No. Everything runs locally, and no API key or account is needed.
 ```text
 less-tokens-pdf-reader/
 ├── .claude-plugin/          plugin + marketplace manifests
+├── claude-directory/        code-free edition for Anthropic's plugin directory
 ├── skills/less-tokens-pdf-reader/
 │   ├── SKILL.md             instructions the agent follows
 │   └── scripts/

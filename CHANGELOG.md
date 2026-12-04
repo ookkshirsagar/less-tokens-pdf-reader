@@ -20,6 +20,8 @@ First public release.
   keeps subfolder structure, and falls back to `pdftotext` without LiteParse.
 - `benchmark.py`: estimates tokens saved compared with sending the raw PDF to Claude;
   `--exact` uses Anthropic's token-counting API for real counts.
+- `claude-directory/`: a code-free edition of the skill for Anthropic's plugin directory.
+  It runs the LiteParse CLI directly and contains no scripts, install steps or API keys.
 - Tests on Linux, macOS and Windows, and CI.
 
 [Unreleased]: https://github.com/ookkshirsagar/less-tokens-pdf-reader/compare/v0.1.0...HEAD
