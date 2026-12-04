@@ -2,9 +2,24 @@
   "name": "less-tokens-pdf-reader",
   "version": "0.1.0",
   "description": "Convert PDFs to clean, compact Markdown so Claude reads them with ~56% fewer tokens. OCR only on scanned pages.",
-  "author": { "name": "ookkshirsagar", "url": "https://github.com/ookkshirsagar" },
+  "author": {
+    "name": "ookkshirsagar",
+    "url": "https://github.com/ookkshirsagar"
+  },
   "homepage": "https://github.com/ookkshirsagar/less-tokens-pdf-reader",
   "repository": "https://github.com/ookkshirsagar/less-tokens-pdf-reader",
   "license": "MIT",
-  "keywords": ["pdf", "pdf-to-markdown", "tokens", "ocr", "research-papers", "claude-skill", "llm", "rag"]
+  "keywords": [
+    "pdf",
+    "pdf-to-markdown",
+    "tokens",
+    "ocr",
+    "research-papers",
+    "claude-skill",
+    "llm",
+    "rag"
+  ],
+  "documentationUrl": "https://github.com/ookkshirsagar/less-tokens-pdf-reader#readme",
+  "supportUrl": "https://github.com/ookkshirsagar/less-tokens-pdf-reader/issues",
+  "privacyPolicyUrl": "https://github.com/ookkshirsagar/less-tokens-pdf-reader/blob/main/PRIVACY.md"
 }

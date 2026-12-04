@@ -10,6 +10,7 @@ out/
 !/README.md
 !/CHANGELOG.md
 !/CONTRIBUTING.md
+!/PRIVACY.md
 !/.github/**/*.md
 !/skills/**/SKILL.md
 !/claude-directory/skills/**/SKILL.md
