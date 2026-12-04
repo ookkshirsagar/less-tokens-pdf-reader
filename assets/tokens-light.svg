@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="270" viewBox="0 0 860 270" role="img" aria-label="Tokens per page: raw PDF about 2,690 versus Markdown about 1,180, 56% fewer" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title>Tokens per page: raw PDF about 2,690 versus Markdown about 1,180, 56% fewer</title>
+<rect x="0.5" y="0.5" width="859" height="269" rx="12" fill="#ffffff" stroke="#d0d7de"/>
+<text x="28" y="44" font-size="20" font-weight="600" fill="#191919">Tokens per page</text>
+<text x="28" y="68" font-size="14" fill="#666666">7 research papers, 71 pages. Estimated: text at 4 chars/token, page image by Anthropic's formula.</text>
+<rect x="28" y="88" width="12" height="12" rx="2" fill="#257de0"/>
+<text x="46" y="99" font-size="13" fill="#666666">Text</text>
+<rect x="98.0" y="88" width="12" height="12" rx="2" fill="#f47230"/>
+<text x="116.0" y="99" font-size="13" fill="#666666">Page image</text>
+<line x1="250.0" y1="118" x2="250.0" y2="226" stroke="#e6e6e6" stroke-width="1"/>
+<text x="250.0" y="246" font-size="12" fill="#666666" text-anchor="middle">0</text>
+<line x1="416.7" y1="118" x2="416.7" y2="226" stroke="#e6e6e6" stroke-width="1"/>
+<text x="416.7" y="246" font-size="12" fill="#666666" text-anchor="middle">1,000</text>
+<line x1="583.3" y1="118" x2="583.3" y2="226" stroke="#e6e6e6" stroke-width="1"/>
+<text x="583.3" y="246" font-size="12" fill="#666666" text-anchor="middle">2,000</text>
+<line x1="750.0" y1="118" x2="750.0" y2="226" stroke="#e6e6e6" stroke-width="1"/>
+<text x="750.0" y="246" font-size="12" fill="#666666" text-anchor="middle">3,000</text>
+<text x="236" y="153" font-size="15" fill="#191919" text-anchor="end">Raw PDF read by Claude</text>
+<rect x="250.0" y="130" width="190.8" height="34" fill="#257de0"/>
+<path d="M442.8,130 H694.3 Q698.3,130 698.3,134 V160 Q698.3,164 694.3,164 H442.8 Z" fill="#f47230"/>
+<text x="708.3" y="153" font-size="15" font-weight="600" fill="#191919">2,690</text>
+<text x="236" y="203" font-size="15" fill="#191919" text-anchor="end" font-weight="600">less-tokens-pdf-reader</text>
+<path d="M250.0,180 H442.7 Q446.7,180 446.7,184 V210 Q446.7,214 442.7,214 H250.0 Z" fill="#257de0"/>
+<text x="456.7" y="203" font-size="15" font-weight="600" fill="#191919">1,180</text>
+<text x="506.7" y="203" font-size="15" fill="#666666">56% fewer</text>
+</svg>
