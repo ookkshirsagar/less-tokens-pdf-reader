@@ -185,16 +185,14 @@ Abstract. The full text of the paper, with headings, lists and tables kept...
 
 ## How it works
 
-```mermaid
-flowchart LR
-    A[PDF] --> B{Triage<br>every page}
-    B -->|has a text layer| C[Fast text extraction]
-    B -->|scanned or garbled| D[OCR<br>only these pages]
-    C --> E[Splice pages<br>in order]
-    D --> E
-    E --> F[Clean up<br>+ metadata header]
-    F --> G[Compact .md]
-```
+<p align="center">
+  <img src="assets/how-it-works.gif" width="100%" alt="Animation: each PDF page is checked; pages with a text layer are converted directly, only the scanned page goes through OCR, and all pages are merged into one Markdown file that uses 56% fewer tokens per page.">
+</p>
+
+1. **Check** every page with `lit is-complex`.
+2. **Convert** pages that have a text layer directly; send only scanned or garbled pages to OCR.
+3. **Merge** the pages back in order, clean up layout debris and add a YAML header.
+4. **Read** the compact `.md` instead of the PDF.
 
 | Step | What happens |
 |---|---|
