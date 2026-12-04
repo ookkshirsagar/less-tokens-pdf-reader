@@ -189,11 +189,6 @@ Abstract. The full text of the paper, with headings, lists and tables kept...
   <img src="assets/how-it-works.gif" width="100%" alt="Animation: each PDF page is checked; pages with a text layer are converted directly, only the scanned page goes through OCR, and all pages are merged into one Markdown file that uses 56% fewer tokens per page.">
 </p>
 
-1. **Check** every page with `lit is-complex`.
-2. **Convert** pages that have a text layer directly; send only scanned or garbled pages to OCR.
-3. **Merge** the pages back in order, clean up layout debris and add a YAML header.
-4. **Read** the compact `.md` instead of the PDF.
-
 | Step | What happens |
 |---|---|
 | **Triage** | Every page is checked for a usable text layer, using LiteParse's complexity analysis. |
